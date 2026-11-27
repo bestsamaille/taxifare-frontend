@@ -15,7 +15,9 @@ with st.sidebar:
     try:
         default_api_url = st.secrets["API_URL"]
     except (KeyError, FileNotFoundError):
-        default_api_url = "http://localhost:8000/predict"
+        # default_api_url = "http://localhost:8000/predict"
+        st.error("Secret `API_URL` introuvable. Créez `.streamlit/secrets.toml` avec votre URL d'API.")
+        st.stop()
     api_url = st.text_input("URL de l'API", value=default_api_url)
     timeout = st.number_input("Timeout (secondes)", min_value=1, max_value=120, value=10)
 
